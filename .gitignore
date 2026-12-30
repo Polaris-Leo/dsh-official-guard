@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+*.log
+*.tsbuildinfo
+.npmrc
+.env
+.env.*
+.DS_Store
+.dsh/
+.verify/
+coverage/
