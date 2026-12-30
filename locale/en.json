@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Block DeepSeek connections",
+    "description": "Disable official login, model API, cloud search, log uploads and analytics. Use a third-party or local model. Desktop still contacts update servers. Turn off the plugin to restore prior settings."
+  }
+}

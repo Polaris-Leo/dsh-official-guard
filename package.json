@@ -1,0 +1,51 @@
+{
+  "name": "@nakiripolaris/dsh-official-guard",
+  "version": "0.3.0",
+  "description": "停用 DeepSeek 官方登录、模型 API、云端工具和遥测，保留 Desktop 原生更新。",
+  "license": "MIT",
+  "author": "Polaris-Leo",
+  "homepage": "https://github.com/Polaris-Leo/dsh-official-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Polaris-Leo/dsh-official-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Polaris-Leo/dsh-official-guard/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "transport.js",
+    "account.js",
+    "cordis.patch.yml",
+    "locale"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "privacy"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

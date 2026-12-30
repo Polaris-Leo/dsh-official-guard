@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "屏蔽 DeepSeek 官方连接",
+    "description": "停用官方登录、模型 API、云端搜索、日志上报和产品分析。请使用第三方或本地模型。Desktop 仍可连接官方更新服务。关闭顶部开关可恢复。",
+    "detail": "README.md"
+  }
+}
