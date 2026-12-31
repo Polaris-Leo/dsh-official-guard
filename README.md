@@ -1,6 +1,8 @@
 # DSH Official Guard · 屏蔽 DeepSeek 官方连接
 
-给使用第三方模型或本地模型的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用户。一个开关停用内置的官方账号、模型 API、云端工具和日志上报。无需额外启动器或网络代理。
+给使用第三方模型或本地模型的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用户。一个开关停用内置的官方账号、模型 API、云端工具和日志上报。
+
+**v0.3.0 不依赖 Surge。** 安装并启用 npm 插件即可，无需额外启动器、网络代理或拦截规则。详见[删除 Surge 模块后的抓包实测](#删除-surge-模块后的抓包实测)。
 
 **Desktop 仍会检查更新。** 本插件不提供整机网络隔离，也不保证所有官方域名零连接。详见[隐私与网络边界](#隐私与网络边界)。
 
@@ -57,13 +59,36 @@ dsh plugin --profile web add @nakiripolaris/dsh-official-guard@0.3.0 --ignore-sc
 
 插件只作用于安装它的 DSH 配置。它会检查 pi-ai 请求地址，并在宿主进程当前的 Undici 全局调度器拦截 `deepseek.com`、`deepseeksvc.com` 及其子域。共用该调度器的其他插件访问这些地址也会受限。独立网络客户端、内嵌浏览器、外部进程和第三方网关的上游不在控制范围内。发送给第三方模型的数据仍由该供应商处理。
 
-Desktop 0.4.0-rc.2 会在加载插件前联系 `harness.deepseek.com` 检查更新策略，并通过 `download.deepseek.com` 获取版本清单和下载。更新请求可能包含版本、架构、语言和时区等信息，版本清单请求还带有更新器的持久设备标识。此前已经发出或排队的请求无法撤回。
+Desktop 的原生更新器在插件加载前就会检查更新。更新请求可能包含版本、架构、语言和时区等信息，版本清单请求还带有更新器的持久设备标识。此前已经发出或排队的请求无法撤回。
+
+### 删除 Surge 模块后的抓包实测
+
+测试使用 macOS 版 DeepSeek Harness Desktop `0.4.0-rc.2` 和 npm 正式版 `@nakiripolaris/dsh-official-guard@0.3.0`。测试前已删除旧模块 `DSH-Official-Guard.sgmodule`，确认 Surge 的模块列表、生效配置和临时规则中均无残留。Surge 仅用于观察连接，没有拦截本次测试流量。
+
+**约 181 秒的观察期内，Harness 只连接了两个已知的 DeepSeek 官方域名，各 1 次。** 两次连接均发生在独立配置的 Desktop 冷启动时，与原生更新器的配置一致。同期，日常配置下的火山方舟第三方模型连接正常收发数据。
+
+| 保留的更新检查连接 | 原生更新器的用途 | 本次连接数 |
+| --- | --- | ---: |
+| `harness.deepseek.com` | 检查更新策略 | 1 |
+| `download.deepseek.com` | 获取版本清单，也用于下载更新 | 1 |
+
+插件没有将这两个域名加入白名单。通过插件保护的请求通道访问它们仍会被拦截。抓包记录的是连接元数据，未解密 HTTPS 内容。
+
+**隔离对照测试**中，两组 Desktop 都生成了相同的合成反馈。测试用本机代理记录 TLS 握手，用本机接收器统计日志和遥测，避免将测试内容发往官方服务。
+
+| 检查项 | 未安装插件 | 启用 npm 插件 |
+| --- | ---: | ---: |
+| 官方模型 API 的 TLS 握手尝试 | 1 | 0 |
+| 会话日志上报 | 1 | 0 |
+| 产品分析上报 | 1 | 0 |
+
+官方登录、账号资料、模型请求和域名访问等 9 项主动测试均返回 `DSH_OFFICIAL_BLOCKED`。以上结果仅覆盖本次版本和测试场景，升级宿主后请重新验证。
 
 ## 恢复、升级与卸载
 
 临时恢复官方服务时，关闭**详情顶部的整个插件开关**并重启对应宿主。原来的配置和凭据可重新生效。需要退出官方账号时也请先关闭插件。
 
-升级时将安装命令中的版本号换成目标版本，安装后重启并核对版本。如果曾使用 v0.2.0 的可选 Surge 模块，需在 Surge 中单独停用 `DSH-Official-Guard` 才能恢复原生更新。v0.3.0 不会修改 Surge 设置。
+升级时将安装命令中的版本号换成目标版本，安装后重启并核对版本。如果曾使用 v0.2.0 的可选 Surge 模块，请在 Surge 中停用或删除 `DSH-Official-Guard`，以免它继续拦截原生更新。v0.3.0 不会修改 Surge 设置。
 
 卸载前先退出对应宿主，选择一条命令执行，再重新打开。
 
@@ -89,7 +114,5 @@ dsh plugin --profile web remove @nakiripolaris/dsh-official-guard
 npm test
 npm pack --ignore-scripts
 ```
-
-v0.3.0 已在 macOS Desktop 0.4.0-rc.2 验证第三方对话和原生更新。隔离测试使用本机接收器对比合成反馈与启动遥测，未启用插件时两类各收到一次，启用后均为零。测试覆盖指定场景，宿主升级后请重新验证。
 
 独立社区插件，与 DeepSeek 官方无隶属关系。采用 [MIT 许可证](https://github.com/Polaris-Leo/dsh-official-guard/blob/main/LICENSE)。
