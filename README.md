@@ -2,11 +2,13 @@
 
 给使用第三方模型或本地模型的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用户。一个开关停用内置的官方账号、模型 API、云端工具和日志上报。
 
-**v0.3.0 不依赖 Surge。** 安装并启用 npm 插件即可，无需额外启动器、网络代理或拦截规则。详见[删除 Surge 模块后的抓包实测](#删除-surge-模块后的抓包实测)。
+**插件不依赖 Surge。** 安装并启用 npm 插件即可，无需额外启动器、网络代理或拦截规则。详见[删除 Surge 模块后的抓包实测](#删除-surge-模块后的抓包实测)。
 
 **Desktop 仍会检查更新。** 本插件不提供整机网络隔离，也不保证所有官方域名零连接。详见[隐私与网络边界](#隐私与网络边界)。
 
 [安装包与版本](https://www.npmjs.com/package/@nakiripolaris/dsh-official-guard) · [源码](https://github.com/Polaris-Leo/dsh-official-guard) · [反馈问题](https://github.com/Polaris-Leo/dsh-official-guard/issues)
+
+v0.3.1 仅更新 README，运行代码与 v0.3.0 完全相同。已使用 v0.3.0 的用户无需升级。
 
 ## 快速安装
 
@@ -19,13 +21,13 @@
 首次使用先打开一次客户端。**完全退出 Desktop**，在终端执行以下命令，然后重新打开原版应用。
 
 ```sh
-dsh plugin --profile desktop add @nakiripolaris/dsh-official-guard@0.3.0 --ignore-scripts
+dsh plugin --profile desktop add @nakiripolaris/dsh-official-guard@0.3.1 --ignore-scripts
 ```
 
 macOS 安装在默认目录但终端找不到 `dsh` 时，可直接使用应用自带的命令。
 
 ```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add @nakiripolaris/dsh-official-guard@0.3.0 --ignore-scripts
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add @nakiripolaris/dsh-official-guard@0.3.1 --ignore-scripts
 ```
 
 ### Web
@@ -33,10 +35,10 @@ macOS 安装在默认目录但终端找不到 `dsh` 时，可直接使用应用�
 停止 Web 宿主，执行以下命令，再按原来的方式启动。
 
 ```sh
-dsh plugin --profile web add @nakiripolaris/dsh-official-guard@0.3.0 --ignore-scripts
+dsh plugin --profile web add @nakiripolaris/dsh-official-guard@0.3.1 --ignore-scripts
 ```
 
-如果你的客户端提供按 npm 包名安装的入口，也可以在插件安装页输入 `@nakiripolaris/dsh-official-guard@0.3.0`。安装后重启对应宿主。两个配置都需要时，分别安装一次。
+如果你的客户端提供按 npm 包名安装的入口，也可以在插件安装页输入 `@nakiripolaris/dsh-official-guard@0.3.1`。安装后重启对应宿主。两个配置都需要时，分别安装一次。
 
 ## 确认生效
 
@@ -88,7 +90,7 @@ Desktop 的原生更新器在插件加载前就会检查更新。更新请求可
 
 临时恢复官方服务时，关闭**详情顶部的整个插件开关**并重启对应宿主。原来的配置和凭据可重新生效。需要退出官方账号时也请先关闭插件。
 
-升级时将安装命令中的版本号换成目标版本，安装后重启并核对版本。如果曾使用 v0.2.0 的可选 Surge 模块，请在 Surge 中停用或删除 `DSH-Official-Guard`，以免它继续拦截原生更新。v0.3.0 不会修改 Surge 设置。
+升级时将安装命令中的版本号换成目标版本，安装后重启并核对版本。如果曾使用 v0.2.0 的可选 Surge 模块，请在 Surge 中停用或删除 `DSH-Official-Guard`，以免它继续拦截原生更新。插件不会修改 Surge 设置。
 
 卸载前先退出对应宿主，选择一条命令执行，再重新打开。
 
